@@ -1,0 +1,161 @@
+Absolutely! Here’s a sample **corporate Contact Us** website, all HTML, CSS, and JS in one file—simple and professional! 🏢✨
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Corporate Inc</title>
+  <style>
+    :root {
+      --primary: #003366;
+      --secondary: #10b981;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--primary);
+      margin: 0;
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 2rem 0 1rem 0;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    main {
+      max-width: 430px;
+      background: white;
+      margin: 2.5rem auto;
+      padding: 2rem 2.2rem 1.5rem 2.2rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,34,68,0.08);
+      border: 1px solid var(--border);
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+      font-size: 0.99rem;
+      margin-bottom: 2rem;
+      color: var(--gray);
+    }
+    .contact-info strong {
+      color: var(--primary);
+    }
+    form label {
+      display: block;
+      margin-bottom: .5rem;
+      margin-top: 1rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: .55rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: .5rem;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--light);
+      color: var(--primary);
+      transition: border .18s;
+    }
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+    }
+    form button {
+      margin-top: 1rem;
+      width: 100%;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: .9rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background .18s;
+    }
+    form button:hover {
+      background: #059669;
+    }
+    .success, .error {
+      padding: .7rem 1rem;
+      margin: .7rem 0 0 0;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: .98rem;
+    }
+    .success { background: #e0f7ec; color: #047857; }
+    .error { background: #fee2e2; color: #b91c1c; }
+    @media (max-width: 520px) {
+      main { padding: 1.2rem .6rem 1rem .6rem; }
+      header{ font-size: .96rem;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Contact <span style="color: #10b981;">Us</span></h1>
+    <p>We're here to help. Reach out to Corporate Inc.</p>
+  </header>
+  <main>
+    <section class="contact-info">
+      <div><strong>Address:</strong> 42 Innovation Way, Tech City, USA</div>
+      <div><strong>Email:</strong> hello@corporateinc.com</div>
+      <div><strong>Phone:</strong> (123) 456-7890</div>
+    </section>
+    <form id="contactForm" autocomplete="off" novalidate>
+      <label for="name">Your Name</label>
+      <input id="name" name="name" type="text" required placeholder="Enter your name" />
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" required placeholder="you@email.com" />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required rows="4" maxlength="600" placeholder="How can we help you?"></textarea>
+
+      <button type="submit" id="submitBtn">Send Message</button>
+      <div id="formAlert"></div>
+    </form>
+  </main>
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const formAlert = document.getElementById('formAlert');
+    const emailInput = document.getElementById('email');
+    const nameInput = document.getElementById('name');
+    const messageInput = document.getElementById('message');
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      // Simple client-side validation
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+      if(!name || !email || !message){
+        formAlert.textContent = "Please fill out all fields.";
+        formAlert.className = "error";
+        return;
+      }
+      // Email regex for simple check
+      const emailPattern = /^[^@]+@[^@]+\.[^@]+$/;
+      if(!emailPattern.test(email)){
+        formAlert.textContent = "Please enter a valid email address.";
+        formAlert.className = "error";
+        return;
+      }
+      formAlert.textContent = "Thank you for your message! We’ll get back to you shortly. 📬";
+      formAlert.className = "success";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
